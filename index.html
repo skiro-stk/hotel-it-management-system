@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hotel IT Department Management System">
+    <title>Hotel IT Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>HOTEL IT</h2>
+            <p>Management System</p>
+        </div>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><button class="nav-link active" data-page="dashboard">Dashboard</button></li>
+                <li><button class="nav-link" data-page="activities">Daily Activities</button></li>
+                <li><button class="nav-link" data-page="incidents">Technical Incidents</button></li>
+                <li><button class="nav-link" data-page="equipment">Equipment</button></li>
+                <li><button class="nav-link" data-page="reports">Reports</button></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">IT Department</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Hotel IT Department Management</p>
+            </div>
+            <div class="user-info">IT Intern</div>
+        </header>
+
+        <section class="page active-page" id="dashboard">
+            <div class="welcome-card">
+                <h2>Welcome to Hotel IT Management</h2>
+                <p>Monitor your daily IT operations and technical activities.</p>
+            </div>
+            <div class="stats-container">
+                <article class="stat-card"><h3>Total Activities</h3><strong id="totalTasks">0</strong><p>Recorded activities</p></article>
+                <article class="stat-card"><h3>Completed Activities</h3><strong id="completedTasks">0</strong><p>Successfully completed</p></article>
+                <article class="stat-card"><h3>Open Incidents</h3><strong id="openIncidents">0</strong><p>Requiring attention</p></article>
+                <article class="stat-card"><h3>Total Equipment</h3><strong id="totalEquipment">0</strong><p>Registered devices</p></article>
+            </div>
+            <div class="dashboard-grid">
+                <div class="content-card"><h2>Recent Activities</h2><div id="recentActivities" class="recent-list"></div></div>
+                <div class="content-card"><h2>Recent Incidents</h2><div id="recentIncidents" class="recent-list"></div></div>
+            </div>
+        </section>
+
+        <section class="page" id="activities">
+            <div class="section-header">
+                <h2>Daily Activities</h2>
+                <button class="primary-button" id="openActivityForm" type="button">+ Add Activity</button>
+            </div>
+            <form class="form-card hidden" id="activityForm">
+                <h3 id="activityFormTitle">Add New Activity</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="taskDate">Date</label><input type="date" id="taskDate" required></div>
+                    <div class="form-group"><label for="taskTitle">Task Title</label><input type="text" id="taskTitle" placeholder="Printer Troubleshooting" required></div>
+                    <div class="form-group"><label for="taskCategory">Category</label>
+                        <select id="taskCategory" required>
+                            <option value="">Select Category</option><option>IT Support</option><option>Networking</option><option>Systems</option><option>Cybersecurity</option><option>CCTV</option><option>Telephony</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="taskStatus">Status</label>
+                        <select id="taskStatus"><option>Completed</option><option>Pending</option><option>In Progress</option></select>
+                    </div>
+                </div>
+                <div class="form-group"><label for="taskDescription">Description</label><textarea id="taskDescription" placeholder="Describe your activity..." required></textarea></div>
+                <div class="form-actions"><button class="primary-button" type="submit">Save Activity</button><button class="secondary-button" type="button" id="cancelActivity">Cancel</button></div>
+            </form>
+            <div class="content-card">
+                <div class="filters-container">
+                    <input type="search" id="searchActivity" placeholder="Search activities..." aria-label="Search activities">
+                    <select id="filterCategory" aria-label="Filter by category"><option value="">All Categories</option><option>IT Support</option><option>Networking</option><option>Systems</option><option>Cybersecurity</option><option>CCTV</option><option>Telephony</option><option>Other</option></select>
+                    <select id="filterStatus" aria-label="Filter by status"><option value="">All Statuses</option><option>Completed</option><option>Pending</option><option>In Progress</option></select>
+                    <button class="export-button" id="exportActivities" type="button">Export CSV</button>
+                </div>
+                <div class="table-container"><table><thead><tr><th>Date</th><th>Activity</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="activitiesTableBody"></tbody></table><p class="empty-message" id="emptyActivities">No activities found.</p></div>
+            </div>
+        </section>
+
+        <section class="page" id="incidents">
+            <div class="section-header">
+                <h2>Technical Incidents</h2>
+                <button class="primary-button" id="openIncidentForm" type="button">+ Report Incident</button>
+            </div>
+            <form class="form-card hidden" id="incidentForm">
+                <h3 id="incidentFormTitle">Report New Incident</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="incidentDate">Incident Date</label><input type="date" id="incidentDate" required></div>
+                    <div class="form-group"><label for="incidentTitle">Incident Title</label><input type="text" id="incidentTitle" required></div>
+                    <div class="form-group"><label for="incidentLocation">Location / Department</label><input type="text" id="incidentLocation" placeholder="Reception" required></div>
+                    <div class="form-group"><label for="incidentCategory">Category</label><select id="incidentCategory" required><option value="">Select Category</option><option>Network</option><option>Computer</option><option>Printer</option><option>CCTV</option><option>Telephony</option><option>Software</option><option>Security</option><option>Other</option></select></div>
+                    <div class="form-group"><label for="incidentPriority">Priority</label><select id="incidentPriority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+                    <div class="form-group"><label for="incidentStatus">Status</label><select id="incidentStatus"><option>Open</option><option>In Progress</option><option>Resolved</option></select></div>
+                    <div class="form-group"><label for="incidentAssigned">Assigned To</label><input type="text" id="incidentAssigned" placeholder="Technician name"></div>
+                </div>
+                <div class="form-group"><label for="incidentDescription">Description</label><textarea id="incidentDescription" required></textarea></div>
+                <div class="form-actions"><button class="primary-button" type="submit">Save Incident</button><button class="secondary-button" type="button" id="cancelIncident">Cancel</button></div>
+            </form>
+            <div class="content-card">
+                <div class="filters-container">
+                    <input type="search" id="searchIncident" placeholder="Search incidents..." aria-label="Search incidents">
+                    <select id="filterIncidentStatus" aria-label="Filter incident status"><option value="">All Statuses</option><option>Open</option><option>In Progress</option><option>Resolved</option></select>
+                    <select id="filterPriority" aria-label="Filter priority"><option value="">All Priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+                    <button class="export-button" id="exportIncidents" type="button">Export CSV</button>
+                </div>
+                <div class="table-container"><table><thead><tr><th>Date</th><th>Incident</th><th>Location</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Actions</th></tr></thead><tbody id="incidentsTableBody"></tbody></table><p class="empty-message" id="emptyIncidents">No incidents found.</p></div>
+            </div>
+        </section>
+
+        <section class="page" id="equipment">
+            <div class="section-header">
+                <h2>Equipment Inventory</h2>
+                <button class="primary-button" id="openEquipmentForm" type="button">+ Add Equipment</button>
+            </div>
+            <form class="form-card hidden" id="equipmentForm">
+                <h3 id="equipmentFormTitle">Register Equipment</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label for="equipmentName">Asset Name</label><input type="text" id="equipmentName" placeholder="HP EliteBook" required></div>
+                    <div class="form-group"><label for="equipmentTag">Asset Tag / ID</label><input type="text" id="equipmentTag" required></div>
+                    <div class="form-group"><label for="equipmentType">Equipment Type</label><select id="equipmentType" required><option value="">Select Type</option><option>Computer</option><option>Printer</option><option>Switch</option><option>Router</option><option>Access Point</option><option>Camera</option><option>Telephone</option><option>Server</option><option>Other</option></select></div>
+                    <div class="form-group"><label for="equipmentLocation">Location</label><input type="text" id="equipmentLocation" placeholder="IT Office" required></div>
+                    <div class="form-group"><label for="equipmentAssigned">Assigned To</label><input type="text" id="equipmentAssigned" placeholder="Department or employee"></div>
+                    <div class="form-group"><label for="equipmentCondition">Condition</label><select id="equipmentCondition"><option>Operational</option><option>Under Maintenance</option><option>Out of Order</option></select></div>
+                </div>
+                <div class="form-actions"><button class="primary-button" type="submit">Save Equipment</button><button class="secondary-button" type="button" id="cancelEquipment">Cancel</button></div>
+            </form>
+            <div class="content-card">
+                <div class="filters-container">
+                    <input type="search" id="searchEquipment" placeholder="Search equipment..." aria-label="Search equipment">
+                    <select id="filterEquipmentType" aria-label="Filter equipment type"><option value="">All Types</option><option>Computer</option><option>Printer</option><option>Switch</option><option>Router</option><option>Access Point</option><option>Camera</option><option>Telephone</option><option>Server</option><option>Other</option></select>
+                    <select id="filterEquipmentCondition" aria-label="Filter condition"><option value="">All Conditions</option><option>Operational</option><option>Under Maintenance</option><option>Out of Order</option></select>
+                    <button class="export-button" id="exportEquipment" type="button">Export CSV</button>
+                </div>
+                <div class="table-container"><table><thead><tr><th>Asset Name</th><th>Asset ID</th><th>Type</th><th>Location</th><th>Assigned To</th><th>Condition</th><th>Actions</th></tr></thead><tbody id="equipmentTableBody"></tbody></table><p class="empty-message" id="emptyEquipment">No equipment registered.</p></div>
+            </div>
+        </section>
+
+        <section class="page" id="reports">
+            <div class="section-header"><h2>IT Department Reports</h2></div>
+            <div class="stats-container">
+                <article class="stat-card"><h3>Total Activities</h3><strong id="reportActivities">0</strong></article>
+                <article class="stat-card"><h3>Total Incidents</h3><strong id="reportIncidents">0</strong></article>
+                <article class="stat-card"><h3>Resolved Incidents</h3><strong id="reportResolved">0</strong></article>
+                <article class="stat-card"><h3>Operational Equipment</h3><strong id="reportOperational">0</strong></article>
+            </div>
+            <div class="content-card report-card">
+                <h2>Export Department Data</h2>
+                <p>Download your records for reporting and documentation.</p>
+                <div class="report-actions">
+                    <button class="export-button" id="reportActivitiesExport" type="button">Export Activities</button>
+                    <button class="export-button" id="reportIncidentsExport" type="button">Export Incidents</button>
+                    <button class="export-button" id="reportEquipmentExport" type="button">Export Equipment</button>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">Hotel IT Management System - Personal Project</footer>
+    </main>
+</body>
+</html>
